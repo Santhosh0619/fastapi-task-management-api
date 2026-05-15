@@ -1,6 +1,6 @@
 # FastAPI Task Management API
 
-A simple Task Management REST API built using FastAPI, MySQL, SQLAlchemy, JWT Authentication, and Alembic migrations.
+A Task Management REST API built using FastAPI, MySQL, SQLAlchemy, JWT Authentication, Role Based Access Control (RBAC), and Alembic migrations.
 
 ---
 
@@ -10,10 +10,13 @@ A simple Task Management REST API built using FastAPI, MySQL, SQLAlchemy, JWT Au
 - User Login with JWT Authentication
 - Password Hashing using bcrypt
 - Protected Routes
-- Create Task
-- Get User Tasks
-- Update Task
-- Delete Task
+- Role Based Access Control (Admin & User)
+- Admin can Create Tasks
+- Admin can Update Tasks
+- Admin can Delete Tasks
+- Admin can View All Tasks
+- Users can View Only Assigned Tasks
+- Task Assignment System
 - MySQL Database Integration
 - Alembic Database Migrations
 - Pydantic Validation
@@ -41,6 +44,7 @@ A simple Task Management REST API built using FastAPI, MySQL, SQLAlchemy, JWT Au
 | POST | `/auth/register` | Register User |
 | POST | `/auth/login` | Login User |
 | GET | `/auth/profile` | Get Current User Profile |
+| GET | `/auth/users` | Get All Users (Admin Only) |
 
 ---
 
@@ -48,10 +52,38 @@ A simple Task Management REST API built using FastAPI, MySQL, SQLAlchemy, JWT Au
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/tasks/` | Create Task |
-| GET | `/tasks/` | Get All Tasks |
-| PUT | `/tasks/{task_id}` | Update Task |
-| DELETE | `/tasks/{task_id}` | Delete Task |
+| POST | `/tasks/` | Create Task (Admin Only) |
+| GET | `/tasks/` | Get Assigned Tasks (User) |
+| GET | `/tasks/admin` | Get All Tasks (Admin Only) |
+| PUT | `/tasks/{task_id}` | Update Task (Admin Only) |
+| DELETE | `/tasks/{task_id}` | Delete Task (Admin Only) |
+
+---
+
+## Database Design
+
+### Users Table
+
+| Column | Type |
+|---|---|
+| id | Integer |
+| name | String |
+| email | String |
+| password | String |
+| role | String |
+
+---
+
+### Tasks Table
+
+| Column | Type |
+|---|---|
+| id | Integer |
+| title | String |
+| description | String |
+| assigned_to_id | Integer (Foreign Key) |
+| assigned_by_id | Integer (Foreign Key) |
+| created_at | DateTime |
 
 ---
 
